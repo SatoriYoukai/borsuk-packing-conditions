@@ -1,0 +1,555 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage{amsmath,amssymb,amsthm,mathtools,enumitem,booktabs}
+\usepackage[margin=27mm]{geometry}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdfauthor={Siyuan Li},
+pdftitle={Packing conditions for five-part Borsuk partitions in four dimensions}}
+\setlength{\emergencystretch}{2em}
+\raggedbottom
+\allowdisplaybreaks[2]
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\DeclareMathOperator{\dist}{dist}
+\DeclareMathOperator{\diam}{diam}
+\newcommand{\R}{\mathbb R}
+\newcommand{\D}{\mathcal D}
+\title{Packing conditions for five-part Borsuk partitions\\in four dimensions}
+\author{Siyuan Li}
+\date{}
+\begin{document}
+\maketitle
+\begin{abstract}
+Let $X$ be a set of diameter one in Euclidean four-space and let
+$\D_X$ be the intersection of the closed unit balls centred at
+its points. We prove that $X$ splits into at most five sets of
+strictly smaller diameter if $\D_X$ contains four points at
+pairwise distances at least one. Three such points suffice if
+all three are outside the closure of $X$. The two conditions are
+independent. The proof projects onto the plane normal to an
+equilateral triangle. The cases left by this argument have four
+points with at least five unit distances and admit separate
+partitions.
+\end{abstract}
+
+\section{Two packing conditions}
+
+Let $X\subset\R^4$ have diameter one. Put
+\[
+ K=\overline X,\qquad \D_X=\bigcap_{x\in X}\overline B(x,1)=\D_K .
+\]
+This compact convex set consists of the points that can individually
+be adjoined to $X$ without increasing its diameter. It contains
+the closed convex hull of $X$. A set is \emph{unit-separated} if
+each pair of distinct points has distance at least one.
+
+\begin{theorem}\label{thm:main}
+The set $X$ admits a partition into at most five nonempty parts,
+each of diameter strictly less than one, if either
+\begin{enumerate}[label=\textup{(\roman*)},nosep]
+ \item $\D_X$ contains four unit-separated points, or
+ \item $\D_X\setminus K$ contains three unit-separated points.
+\end{enumerate}
+\end{theorem}
+
+We call this a \emph{strict five-part partition}. The diameter
+of each part is a supremum, even when the part is not closed.
+The result scales to every positive finite diameter. Neither
+condition requires a circumradius bound.
+Both endpoints of any segment in $\D_X$ of length greater than
+one lie outside $K$. Consequently, three points in $\D_X$ already
+suffice when two distances are greater than one and the third
+is at least one. This observation also explains how to reduce (i)
+to a small number of cases. If at least two of the six distances
+exceed one, then at least three of the four points lie outside
+$K$, and (ii) applies. Only configurations with five or six unit
+distances require a further argument.
+
+Write $R(A)$ for the radius of the smallest ball containing $A$.
+Earlier four-point criteria ask for a set $A$ of four points in the
+closed convex hull of $X$ with $R(A)^2\ge .3641$
+\cite[Theorem~1.2]{Xiang} or $R(A)^2\ge .36384$ \cite{Sager}.
+A related result \cite[Theorem~1]{Anchors} allows any four points with
+$\diam(X\cup A)=1$ and $R(A)^2\ge .360$.
+For four unit-separated points, averaging squared distances to
+their centroid gives $R(A)^2\ge 3/8$, but $\diam(X\cup A)$ can
+exceed one. Section~\ref{sec:example} shows that (i) can hold
+even when no choice of four points meets these earlier conditions.
+It also shows that neither (i) nor (ii) implies the other.
+
+If $X$ is a closed ball of radius $1/2$, then $\D_X=X$, and
+every pair at distance one is antipodal. Neither condition holds.
+The general four-dimensional Borsuk problem remains open.
+All terminating decimals in this paper are exact.
+
+It will suffice to cover $K$ by five closed pieces containing no
+pair at distance one. Compactness gives a strict diameter bound
+for each nonempty piece. We may then restrict to $X$, remove
+overlaps in order and discard empty parts.
+
+\section{Three points outside the closure}\label{sec:tri}
+
+\paragraph{Obtaining an equilateral triangle.}
+Assume (ii). We first find a unit equilateral triangle with all
+three vertices in $\D_X\setminus K$. If the given triangle has
+all sides one, we are done. Otherwise let $a$ be a vertex of
+largest angle and let $u,v$ be unit vectors from $a$ towards the
+other two vertices. The points $a+u,a+v$ lie in $\D_X$ by
+convexity. Hence for all $x\in K$,
+\[
+ (x-a)\cdot u,\ (x-a)\cdot v\ \ge\ |x-a|^2/2>0 .
+\]
+In particular $u,v$ cannot be opposite, excluding a collinear
+triple. For $0<\lambda<1$, normalising $(1-\lambda)u+\lambda v$
+strictly increases the lower bound on its inner product with
+$x-a$. Thus every interior point of the shorter unit arc from
+$a+u$ to $a+v$ about $a$ lies at distance strictly less than one
+from every $x\in K$. This is the short-arc property of intersections
+of balls \cite[Corollary~3.4]{Spindle}, here with strict inequalities.
+
+If the angle exceeds $60^\circ$, choose two interior arc points
+at distance one. If the angle equals $60^\circ$, the original
+triangle is equilateral of side greater than one. In this case
+choose $a+u,a+v$ themselves. They are interior points of the
+corresponding segments and so are strictly within every unit
+ball by strict convexity. In either case the two chosen points
+are a unit distance apart, so neither belongs to $K$.
+Together with $a$ they give the desired triangle.
+\paragraph{Projection onto the normal plane.}
+Take the centroid of the three vertices $p_i$ as origin. Let
+$w_x$ be the orthogonal projection of $x\in K$ onto the plane
+perpendicular to the triangle, and write
+\[
+ a_i(x)=1-|x-p_i|^2,\quad A_x=(a_1(x),a_2(x),a_3(x)),\quad
+ \delta_x=|x|^2-1/3,\quad r_x=|w_x|.
+\]
+We have $0\le a_i(x)<1$ because $p_i\in\D_X\setminus K$.
+On the triangle plane, $\sum_i p_i p_i^{\mathsf T}$ is half the
+identity, as follows from $|p_i|^2=1/3$ and
+$p_i\cdot p_j=-1/6$ for $i\ne j$. Expanding
+$a_i(x)=1/3-\delta_x+2p_i\cdot x$ gives
+\begin{equation}\label{eq:tri}
+ \sum_i a_i(x)=1-3\delta_x,\qquad
+ 1-|x-y|^2=A_x\cdot A_y-3\delta_x\delta_y+2w_x\cdot w_y .
+\end{equation}
+
+Use five closed sectors of angle $72^\circ$ about the origin
+in the normal plane, including the origin in all of them.
+Suppose $w_x,w_y$ lie in the same sector. Then
+$w_x\cdot w_y\ge r_x r_y\cos72^\circ$.
+If $\delta_x,\delta_y$ have strictly opposite signs,
+\eqref{eq:tri} immediately gives $|x-y|<1$.
+If both are nonnegative, then $\delta_x\le1/3$ and substituting
+$y=x$ in \eqref{eq:tri} gives
+\[
+ 2r_x^2=1+3\delta_x^2-|A_x|^2
+ \ge 1+3\delta_x^2-(1-3\delta_x)^2
+ =6\delta_x(1-\delta_x)\ge12\delta_x^2 .
+\]
+When $\delta_x=0$, at least two of the $a_i(x)$ are positive
+since they sum to one and each is less than one. Thus $|A_x|^2<1$
+in that case. We conclude that $r_x>0$ and
+$\delta_x/r_x\le1/\sqrt6$, and likewise for $y$. Hence
+\[
+ 1-|x-y|^2\ge 2r_xr_y(\cos72^\circ-1/4)>0 .
+\]
+
+If both are nonpositive, order the coordinates of $A_x$ as
+$a\ge b\ge c$ and those of $A_y$ as $d\le e\le f$.
+By rearrangement,
+\[
+ A_x\cdot A_y\ge ad+be+cf\ge (b+c)(d+e)-cd
+ \ge\tfrac34(b+c)(d+e).
+\]
+Since $a,f<1$, we have $b+c>-3\delta_x\ge0$ and
+$d+e>-3\delta_y\ge0$. The last bound therefore exceeds
+$3\delta_x\delta_y$. Again \eqref{eq:tri} gives $|x-y|<1$,
+even if a projection vanishes. The five closed preimages in $K$
+give the desired partition under (ii).
+
+\section{Five unit distances}\label{sec:cycle}
+
+Assume (i). By Section~\ref{sec:tri} and the reduction in
+Section~1, we can suppose that at most one of the six distances
+exceeds one. Group the four points into two pairs so that all four
+cross distances are one. Let the first pair have length one and
+the second length $2\beta\ge1$. Put the midpoint of the first
+pair at the origin and that of the second at $m$. If the two
+segments are parallel to unit vectors $e,f$, then
+$|m\pm e/2\pm\beta f|^2=1$ for all four choices of signs.
+It follows that $e,f,m$ are mutually orthogonal and
+$|m|^2+\beta^2=3/4$. Thus, for an orthonormal basis $e,f,n,h$,
+\begin{equation}\label{eq:cycle}
+ \pm e/2,\quad tn\pm\beta f\ \in\D_X,\qquad
+ t\ge0,\quad\beta\ge1/2,\quad t^2+\beta^2=3/4 .
+\end{equation}
+If $m=0$, choose any unit $n$ perpendicular to $e,f$.
+For $x\in K$ put
+\[
+ u=|x\cdot e|,\quad v=|x\cdot f|,\quad r=x\cdot n,\quad w=x\cdot h .
+\]
+The four balls give
+\begin{equation}\label{eq:balls}
+ (u+1/2)^2+v^2+r^2+w^2\le1,\qquad
+ u^2+(v+\beta)^2+(r-t)^2+w^2\le1 .
+\end{equation}
+\paragraph{Separated midpoints.}
+Suppose $t\ge3/5$. Set $B=.95$, $b=\sqrt B/2$ and
+$\tau=\sqrt{B/2}$. We shall put the vertices
+\[
+ \pm b e,\qquad \tau n\pm b f
+\]
+in $\D_X$. The first pair is immediate by convexity.
+For $t\ge\tau$, contract the second pair of \eqref{eq:cycle}
+about the origin by $\tau/t$. Since $t\le1/\sqrt2$, this factor
+is at least $\sqrt B$. Thus the contracted segment contains
+$\tau n\pm b f$.
+
+For $3/5\le t<\tau$, let $d=\tau-t$. We have
+\[
+ t+\sqrt{1-b^2}-\sqrt{1-\beta^2}
+ =t+\sqrt{1-b^2}-\sqrt{1/4+t^2}>\tau .
+\]
+Indeed the last expression before the inequality increases with $t$
+and at $3/5$ it exceeds $.6+.873-.782=.691$, whereas $\tau<.690$.
+By the second inequality of \eqref{eq:balls}, $b\le\beta$ implies
+\[
+ |x-\tau n\pm b f|^2
+ \le1-\beta^2+b^2+d^2+2d\sqrt{1-\beta^2}
+ =b^2+\big(d+\sqrt{1-\beta^2}\big)^2<1 .
+\]
+This proves the claim. All six new squared distances are $B$,
+so Proposition~\ref{prop:regular} below gives the partition.
+
+\paragraph{Close midpoints.}
+Now $t<3/5$ and $\beta=\sqrt{3/4-t^2}>3/5$.
+Use subscripts to indicate the point when needed and put
+\[
+ D_x=1/2-u_x,\qquad s_x=1-(u_x+1/2)^2-v_x^2-r_x^2-w_x^2 .
+\]
+By \eqref{eq:cycle} and \eqref{eq:balls},
+\begin{equation}\label{eq:split}
+ \begin{gathered}
+ 0\le D_x\le1/2,\qquad 0\le v_x\le1-\beta<2/5,\qquad s_x\ge0,\\
+ |x|^2=1/4+D_x-s_x\le 1/4+2tr_x-2\beta v_x .
+ \end{gathered}
+\end{equation}
+
+First cover the region $r\le0$ by three closed sectors of angle
+$120^\circ$ in the $(x\cdot e,w)$ plane, all containing the origin.
+Each such $x$ satisfies $|x|^2\le1/4-2\beta v_x$.
+The projected inner product for two points in the same sector
+is at least $-1/8$. As $r_xr_y\ge0$, we get
+\[
+ |x-y|^2\le 3/4-2\beta(v_x+v_y)+2v_xv_y\le3/4.
+\]
+The three sectors still contain no unit pair when the cutoff is
+raised to $r\le\varepsilon$ for some $\varepsilon>0$. Otherwise
+compactness would give a limiting unit pair in one fixed closed
+sector with both $r$-coordinates nonpositive.
+For $r\ge\varepsilon$ take the two closed pieces given by
+$w\ge0$ and $w\le0$. Suppose $x,y$ are in one piece and label
+them so that $|w_x|/r_x\ge|w_y|/r_y$. For
+$\ell=\sqrt{r_y^2+w_y^2}$ this gives
+$r_xr_y+w_xw_y\ge r_x\ell^2/r_y\ge r_x\ell$.
+Using $u_x=1/2-D_x$ and \eqref{eq:split}, we obtain
+\begin{equation}\label{eq:pair}
+ |x-y|^2\le1-s_x-s_y+2J-2r_x\ell,\qquad J=D_xD_y+v_xv_y.
+\end{equation}
+Write
+\[
+ T=6/5,\qquad d=D_y,\quad v=v_y,\quad
+ P=d+.8v,\quad M=\max\{d,v/T\}\le1/2.
+\]
+If $M=0$ then $J=0$ and \eqref{eq:pair} is strictly below one.
+Otherwise we have two bounds, since $2t<T<2\beta$,
+\[
+ J\le P/2,\qquad J\le M(D_x+Tv_x)<M(Tr_x+s_x).
+\]
+If $\ell\ge TM$, the last expression is at most $r_x\ell+s_x/2$,
+which suffices. If $\ell<TM$, take the weighted average of the
+two bounds with weights $1-\theta,\theta$, where $\theta=\ell/(TM)$.
+As $M\le1/2$, we obtain
+\[
+ |x-y|^2<1-s_y+(1-\theta)P .
+\]
+It remains to prove $s_y\ge(1-\theta)P$.
+If $d+Tv\ge T^2M$, then \eqref{eq:split} gives
+\[
+ s_y\ge d+Tv-T\ell\ge (1-\theta)P+\theta T^2M-T\ell
+ =(1-\theta)P .
+\]
+Otherwise $M=d$, since $M=v/T$ would give $T^2M=Tv$.
+Now $v<(T^2-1)d/T<.4d$, so $P\le1.32d$. Since $d\le1/2$
+and $\ell<Td\le.6$, we have
+\[
+ s_y=2d-d^2-v^2-\ell^2
+ \ge1.42d-.6\ell
+ \ge P-\theta P ,
+\]
+where $\theta P\ge\ell/T$. This completes the two remaining
+pieces and proves Theorem~\ref{thm:main} subject to the following
+proposition.
+
+\section{Four balls at the vertices of a regular tetrahedron}\label{sec:regular}
+
+\begin{proposition}\label{prop:regular}
+Let $K\subset\R^4$ be compact of diameter one. If $\D_K$ contains
+the vertices of a regular tetrahedron of edge $\sqrt{.95}$, then
+$K$ has a strict five-part partition.
+\end{proposition}
+\begin{proof}
+Put $B=.95$, $\delta=1-B$ and $h=2/9$. Take the centroid of the
+four vertices $p_i$ as origin and their span as the horizontal
+space. Write $x=(u,t)$ with $t$ the signed height. The heights
+in $K$ span an interval of length at most one, so we may orient
+the vertical axis to have $t\ge-1/2$ throughout $K$.
+Take all points with $t\ge h$ as one piece. For each $i$ take
+the points with $t\le h$ for which $p_i$ is a nearest vertex,
+allowing ties. We show that none of these five closed pieces
+contains a pair at distance one.
+
+For $x=(u,t)$ and $y=(v,k)$ in $K$ put
+\[
+ L_i=\frac{1-|x-p_i|^2}{B},\qquad M_i=\frac{1-|y-p_i|^2}{B},
+ \qquad r=\sum_i L_i,\quad s=\sum_i M_i .
+\]
+Both vectors are nonnegative. Write $d=(r-1)(s-1)/4$.
+In the horizontal space we have
+$|p_i|^2=3B/8$ and $\sum_i p_i p_i^{\mathsf T}=(B/2)I$, as seen
+by taking $p_i=\sqrt{B/2}\,(e_i-\mathbf{1}/4)$ in the hyperplane
+of coordinate sum zero. Thus
+\[
+ Br=4-3B/2-4|x|^2,\qquad L_i=r/4+2p_i\cdot u/B .
+\]
+Using the same formulas for $y$ gives
+\begin{equation}\label{eq:regular-product}
+ L\cdot M-d=\frac{r+s-1}{4}+\frac{2u\cdot v}{B}
+          =\frac{2-B-|x-y|^2-2tk}{B}.
+\end{equation}
+In particular, taking $y=x$ gives
+\begin{equation}\label{eq:regular-norm}
+ r^2\ge |L|^2=Q_t+(r-1)^2/4,\qquad Q_t=\frac{2-B-2t^2}{B}.
+\end{equation}
+Suppose henceforth that $|x-y|=1$, so that
+$L\cdot M-d=(\delta-2tk)/B$.
+
+\smallskip
+\noindent\emph{The upper piece.}
+If $t,k\ge h$, then $2tk\ge 2h^2>\delta$. Hence $d>0$.
+If $r,s>1$, the identity
+$2(|x|^2+|y|^2)=1+|x+y|^2$ gives
+\[
+ B\big((r+s)/2-1\big)\le 3-5B/2-(t+k)^2\le 5/8-4h^2 .
+\]
+By the arithmetic-geometric mean inequality,
+\[
+ 2h^2\le 2tk\le\delta+Bd
+ \le\frac1{20}+\frac{(5/8-16/81)^2}{19/5}<\frac8{81}=2h^2 .
+\]
+If $r,s<1$, rearranging \eqref{eq:regular-norm} gives
+\[
+ 0<(1-r)(5+3r)/4\le 2(t^2-\delta)/B .
+\]
+Thus $t^2>\delta$ and $1-r\le 8t^2/(5B)$, with the analogous
+bounds for $k,s$. Each height is at most one by the ball
+constraints, so $\delta<tk\le1$. This gives the contradiction
+\[
+ 2tk\le\delta+Bd\le\delta+\frac{16}{25B}t^2k^2<2tk .
+\]
+
+\noindent\emph{The four lower pieces.}
+Suppose $-1/2\le t,k\le h$ and the two points share a nearest
+vertex. Then $L,M$ attain their maxima at a common index.
+Put $z=\sqrt{rs}$ and $q=\sqrt{Q_tQ_k}$. Since $Q_t,Q_k\ge11/19$
+and $r,s\le(4-3B/2)/B$, we have $3/4<z<3$.
+We claim that
+\begin{equation}\label{eq:regular-bounds}
+ L\cdot M\ge z^2/6,\qquad
+ L\cdot M\ge\frac{|L|^2|M|^2}{z^2}
+           \ge\frac{(q+|d|)^2}{z^2}.
+\end{equation}
+Indeed, $L/r$ is a convex combination of uniform distributions on
+sets containing the common index. To see this, express $L$ as the
+integral of the indicator vectors of $\{i:L_i\ge a\}$ over $a>0$
+and normalise. The same holds for $M/s$. For two such sets of
+sizes $m,n\in\{1,2,3,4\}$ the inner product of the distributions
+is at least $\max(1,m+n-4)/(mn)\ge1/6$. This proves the first
+bound. For the second, multiply $\max_i L_i\ge |L|^2/r$ and
+$\max_i M_i\ge |M|^2/s$, then apply Cauchy--Schwarz to
+$(\sqrt{Q_t},|r-1|/2)$ and $(\sqrt{Q_k},|s-1|/2)$.
+
+Since $r+s\ge2z$, we have $d\le(z-1)^2/4$. If $z\ge7/5$, then
+\[
+ L\cdot M-d\ge z^2/6-(z-1)^2/4
+ \ge\frac{43}{150}>\frac{49}{171}=\frac{\delta+h}{B}.
+\]
+The quadratic is increasing up to $z=3$. This contradicts
+\eqref{eq:regular-product} since $-2tk\le h$.
+
+If $z<7/5$, then $d\le1/25$. Taking the geometric mean of the
+two bounds in \eqref{eq:regular-bounds} gives
+\[
+ L\cdot M-d\ge\frac{q+d}{\sqrt6}-d
+ \ge\frac{q+1/25}{\sqrt6}-\frac1{25}.
+\]
+For $tk\ge0$ this exceeds $\delta/B=1/19$ since $q\ge11/19$.
+For $tk<0$ the positive height is at most $h$, so the corresponding
+$Q$ is at least $Q_h>1$. Thus $q>\sqrt{11/19}>19/25$, giving
+\[
+ L\cdot M-d>\frac4{5\sqrt6}-\frac1{25}>\frac{49}{171},
+ \qquad
+ \frac{16}{150}-\left(\frac{49}{171}+\frac1{25}\right)^2
+ =\frac{584}{18275625}>0 .
+\]
+Both cases contradict \eqref{eq:regular-product}. By compactness
+each nonempty piece has diameter strictly less than one.
+Removing overlaps in order and discarding empty pieces gives
+the partition.
+\end{proof}
+
+\section{Uniformity}
+
+\begin{corollary}
+Fix $\rho>0$. There are $\eta>0$ and $\tau<1$ such that
+every set $X\subset\R^4$ of diameter one has a partition into
+at most five nonempty parts of diameter at most $\tau$ under
+the following hypotheses. Suppose a set $P$ of points has
+pairwise distances at least $1-\eta$, and every point of $P$
+is within distance $1+\eta$ of every point of $X$. It suffices
+that $P$ have four points, or that $P$ have three points and
+$\dist(P,X)\ge\rho$.
+\end{corollary}
+\begin{proof}
+Otherwise take counterexamples with $\eta=1/n$ and $\tau=1-1/n$,
+pass to their closures and translate each to contain the origin.
+These operations preserve the hypotheses and failure of the
+conclusion. The compact sets lie in the unit ball and the points
+of $P$ in the ball of radius two. Pass to a subsequence on which
+the same case holds, the sets converge in Hausdorff distance and
+each of the three or four labelled points converges. The limit
+set has diameter one and satisfies Theorem~\ref{thm:main},
+since in the three-point case the clearance $\rho$ persists.
+Thicken its parts slightly to obtain an open cover whose maximum
+diameter is still strictly less than one. It covers all sufficiently
+late sets, a contradiction after removing overlaps.
+\end{proof}
+This argument does not evaluate $\eta$ or $\tau$.
+
+\section{Comparing the conditions}\label{sec:example}
+
+\paragraph{Three exterior points without four separated points.}
+Take the convex hull of the closed ball of radius $.42$ about
+zero and the two points $\pm e/2$, where $e$ is a unit vector.
+It has diameter one. Its region $\D_X$ lies in the ball of
+radius $.58$ about zero, by the constraint from the smaller ball.
+Thus it cannot contain four unit-separated points, whose squared
+circumradius would be at least $3/8$. Yet it contains the sphere
+of radius $.58$ about zero in $e^\perp$, since $.58^2+.5^2<1$.
+A regular triangle on a great circle of this sphere has side
+$\sqrt3\cdot .58>1$, so (ii) holds.
+
+\paragraph{Four separated points without three exterior ones.}
+
+\begin{proposition}\label{prop:example}
+There is a convex body $X\subset\R^4$ of diameter one satisfying
+\textup{(i)} but not \textup{(ii)} of Theorem~\ref{thm:main}.
+Moreover, every finite nonempty $A\subset\D_X$ with $\diam A\le1$
+satisfies $R(A)^2\le 7/20$.
+\end{proposition}
+\begin{proof}
+Take the convex hull of the closed ball of radius $1/2$ in
+$e^\perp$ and the four-dimensional closed ball of radius $1/10$,
+both centred at zero. This body has diameter one. By maximising
+the distance to the three-dimensional ball we find
+\[
+ \D_X=\{ze+y:y\perp e,\ z^2+(|y|+1/2)^2\le1\}.
+\]
+Indeed this region lies in the ball of radius $\sqrt3/2$ about
+zero, so the smaller ball adds no constraints.
+For any unit vector $f\perp e$, the four points
+$\pm\sqrt3\,e/2,\ \pm f/2$ belong to $\D_X$ and are
+unit-separated. On the other hand every point of $\D_X$ with
+$z=0$ belongs to $X$. For two points of $\D_X$ with $z,z'$ of
+the same strict sign and $|z|\ge |z'|$, we have
+\[
+ |(ze+y)-(z'e+y')|^2<z^2+(|y|+1/2)^2\le1.
+\]
+This excludes any triple as in (ii).
+
+For the radius bound note that $|y|\le1/2$, so every point
+of $\D_X$ satisfies
+\begin{equation}\label{eq:ellipsoid}
+ z^2+3|y|^2\le 3/4.
+\end{equation}
+
+Let $c$ be the centre of a smallest ball for $A$ and put
+$r=R(A)^2$. Its contact points $p_i$ admit weights $\lambda_i\ge0$
+summing to one with $\sum_i\lambda_i p_i=c$. Indeed, a separating
+hyperplane otherwise gives a direction in which a small movement of
+the centre decreases the maximum distance. Write
+$v_i=p_i-c$, $s_i=e\cdot v_i$ and $\sigma^2=\sum_i\lambda_i s_i^2$.
+The matrix
+\[
+ H_{ij}=1-|p_i-p_j|^2=1-2r+2v_i\cdot v_j
+\]
+is entrywise nonnegative, with $\sum_j\lambda_j H_{ij}=1-2r$.
+Projecting onto $e$ and then using $2s_i s_j\le s_i^2+s_j^2$
+gives
+\[
+ 2\sigma^4
+ \le 2\Big|\sum_i\lambda_i s_i v_i\Big|^2
+ =\sum_{i,j}\lambda_i\lambda_j H_{ij}s_i s_j
+ \le(1-2r)\sigma^2.
+\]
+Hence $\sigma^2\le 1/2-r$, also when $\sigma=0$ by the row sums.
+Averaging \eqref{eq:ellipsoid} on the contacts and dropping the
+nonnegative contribution of $c$ gives
+\[
+ 3r-2\sigma^2\le3/4,\qquad
+ 5r\le3/4+1=7/4 .
+\]
+This proves the assertion.
+\end{proof}
+
+In particular $\D_X$ cannot contain a regular tetrahedron of
+edge $\sqrt{.95}$, whose squared circumradius is $3\cdot .95/8$.
+A larger one would give such a tetrahedron by contraction.
+Both examples here have circumradius $1/2$.
+They serve only to compare the hypotheses.
+
+\section*{Research and verification}
+Siyuan Li organised the research and set the goals and acceptance
+criteria. OpenAI Codex with GPT models developed the proofs, wrote
+the paper and conducted the internal reviews. The proof is
+self-contained and requires no numerical certificate.
+There has been no independent human verification.
+We make no priority claim.
+
+\begin{thebibliography}{9}
+\raggedright
+\bibitem{Spindle}
+K.~Bezdek, Z.~L\'angi, M.~Nasz\'odi and P.~Papez, \emph{Ball-Polyhedra},
+Discrete Comput. Geom. \textbf{38} (2007), 201--230.
+\href{https://doi.org/10.1007/s00454-007-1334-7}{doi:10.1007/s00454-007-1334-7}.
+
+\bibitem{Anchors}
+S.~Li, \emph{Four anchors and two tests for five contacts in the
+Borsuk problem in four dimensions}, research manuscript, 2026.
+\href{https://github.com/SatoriYoukai/borsuk-large-radius/blob/5311a1549e2a4e29e4a75c3b6560793e44a05c5c/anchors.pdf}{Fixed version}.
+
+\bibitem{Sager}
+Sager611, \emph{Radius-coupled bounds for five parts in four
+dimensions}, research note in \texttt{riemann}, revision
+\texttt{a0131994}.
+\href{https://github.com/Sager611/riemann/blob/a0131994c30e7a6cd44577e432a44aa9fbf13e80/Borsuk/agents/borsukfive4/PROOF.md}{Statement and argument}.
+
+\bibitem{Xiang}
+C.~Xiang, \emph{Five-part Borsuk partitions in four dimensions at
+small and large circumradius}, preprint, 14 December 2026.
+\href{https://hexagonmath.org/pdf/2612.02070v1}{Hexagon 2612.02070v1}.
+\end{thebibliography}
+\end{document}
