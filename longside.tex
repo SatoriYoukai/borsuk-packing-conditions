@@ -1,0 +1,987 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage{amsmath,amssymb,amsthm,mathtools,enumitem}
+\usepackage[margin=27mm]{geometry}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdfauthor={Siyuan Li},
+pdftitle={A long side in a compatible triangle and five-part Borsuk partitions}}
+\setlength{\emergencystretch}{2em}
+\raggedbottom
+\allowdisplaybreaks[2]
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\DeclareMathOperator{\diam}{diam}
+\DeclareMathOperator{\conv}{conv}
+\newcommand{\R}{\mathbb R}
+\newcommand{\D}{\mathcal D}
+\newcommand{\A}{\mathcal A}
+\newcommand{\C}{\mathcal C}
+\newcommand{\ba}{\mathbf a}
+\newcommand{\B}{\overline B}
+\newcommand{\eps}{\varepsilon}
+\title{A long side in a compatible triangle\\and five-part Borsuk partitions}
+\author{Siyuan Li}
+\date{}
+\begin{document}
+\maketitle
+\begin{abstract}
+Let $X$ have diameter one in Euclidean four-space. Suppose three
+points are each within one unit of every point of $X$, their
+mutual distances are at least one, and the longest side has
+length at least $1.005$. We prove that $X$ splits into at most
+five sets of strictly smaller diameter. The case to consider has
+two sides of length one meeting at a point of $\overline X$.
+If a partition fails, changing colours in five sectors forces
+a four-edge walk across the sectors for every rotation.
+Comparing these walks at twenty rotations gives a finite system
+of incompatible inequalities. A separate argument with three
+successive choices of direction suffices at $1.011$.
+\end{abstract}
+
+\section{One long side}
+
+Let $X\subset\R^4$ be bounded with positive diameter $D$.
+A point is \emph{compatible} if adjoining it to $X$ preserves $D$.
+Write
+\[
+ K=\overline X,\qquad
+ \D_X=\bigcap_{x\in X}\B(x,D)=\D_K
+\]
+for the closure and the set of compatible points. Compatibility
+is tested one point at a time. Two compatible points can be
+farther than $D$ apart. A \emph{strict partition} uses at most
+five nonempty parts, each of diameter, as a supremum, strictly
+less than $D$.
+
+\begin{theorem}\label{main}
+Suppose $\D_X$ contains three points whose mutual distances are
+at least $D$, with at least one distance at least $1.005D$.
+Then $X$ admits a strict partition.
+\end{theorem}
+
+Scale to $D=1$ throughout. Call a set \emph{separated} if every
+two distinct points are at distance at least one.
+By \cite[Theorem~1]{pack}, a separated four-point set in $\D_X$
+or a separated triple in $\D_X\setminus K$ suffices. Both ends
+of a side longer than one lie outside $K$. This already handles
+two long sides, however small the excess. The new case has
+\begin{equation}\label{case}
+ Q\in K,\quad P_+,P_-\in\D_X,\qquad
+ |P_\pm-Q|=1,\quad |P_+-P_-|\ge 1.005 .
+\end{equation}
+
+There are also two tests involving an enclosing ball of $X$.
+One puts all three separated compatible points in the closed
+ball and requires squared radius at most $.3352$
+\cite[Theorem~1]{inside}. The other puts all three on or outside
+the sphere and allows radius up to one \cite[Theorem~1]{outside}.
+For instance, if the original base in \eqref{case} has length
+$B\ge\sqrt2$, the second test applies. Averaging the squared
+distances to the base ends puts $K$ in the ball about their
+midpoint of radius $\sqrt{1-B^2/4}$. Its sphere contains $Q$,
+and the ends have distance $B/2$ from the centre.
+Both ball tests also allow equilateral triangles. Theorem~\ref{main} puts no
+condition on an enclosing ball. Section~\ref{example} gives a
+convex body that passes the long-side test and fails all four
+tests just stated, even with a fresh choice of points.
+The general four-dimensional Borsuk problem remains open.
+
+\paragraph{Method and dependencies.}
+First we convert \eqref{case} to a problem about a unit equilateral
+triangle. Its normal plane is two-dimensional. The vertex in $K$
+projects to the origin, so the five sectors used for three vertices
+outside $K$ in \cite[\S2]{pack} need a change of colours.
+Failure of that change produces a walk in the normal plane.
+We use one half of the walk to compare two positive quantities
+at different rotations of the sectors. A bound on their ratio
+leaves too little room for the required growth.
+
+We use the large-radius theorem \cite[Corollary~2]{radius},
+which has its own computational dependencies. The additional
+calculation here concerns just twenty directions. We give its
+exact verifier and a weaker bound requiring no additional
+computation. All terminating decimals are exact rationals.
+Angles in algebraic formulas are in radians, with degrees
+converted when indicated.
+
+
+\section{Two weighted distance deficits}\label{weights}
+
+Let $Q\in K$ and $T_1,T_2\in\D_X\setminus K$ form a unit
+equilateral triangle. Translate $Q$ to zero. With orthonormal
+vectors $n,e$ write
+\[
+ T_1,T_2=(\sqrt3\,n\pm e)/2,\qquad
+ o=n/\sqrt3,\qquad W=\operatorname{span}(n,e)^\perp .
+\]
+Here $o$ is the centroid. For $x\in K$ put
+\[
+ a(x)=(1-|x-T_1|^2,1-|x-T_2|^2),\quad
+ w_x=\operatorname{proj}_W x,\quad r_x=|w_x|,\quad
+ u_x=w_x/r_x\quad(r_x>0).
+\]
+We need two classes of points. The first consists of neighbours
+of $Q$ at distance one with nonzero projection. For the second
+we go one more step.
+\begin{align*}
+ \A&=\{x\in K: |x|=1,\ r_x>0\},\\
+ \C&=\{y\in K:r_y>0,\ |y-o|^2\ge1/3,\ \exists x\in\A
+     \text{ with } |x-y|=1\\
+ &\hspace{50mm}\text{and }84.5^\circ\le\angle(u_x,u_y)\le95.5^\circ\}.
+\end{align*}
+
+\begin{theorem}\label{weighted}
+Let $v_1,v_2$ be nonzero vectors in $[0,\infty)^2$.
+Suppose $a(y)$ is a nonnegative linear combination of $v_1,v_2$
+for every $y\in\C$. Suppose also that $v_i\cdot a(x)>0$ for
+both $i$ and every $x\in\A$, and that
+\begin{equation}\label{spread}
+  \rho(x)\le 101^2\rho(x')\quad(x,x'\in\A),\qquad
+  \rho(x)=\frac{v_1\cdot a(x)}{v_2\cdot a(x)}.
+\end{equation}
+Then $X$ admits a strict partition.
+\end{theorem}
+
+The vectors may coincide. The two coordinate vectors give a
+test involving only $\A$. Conversely, it suffices to check
+$\min a(y)\ge\max a(y)/101$ on $\C$ alone, where the minimum
+and maximum are over coordinates. Indeed, if $a(x)=0$ anywhere
+on $\A$, the triangle and $x$ give four separated compatible
+points. Otherwise take $v_1=(1,1/101)$ and $v_2=(1/101,1)$.
+The cone condition holds and $1/101\le\rho(x)\le101$.
+
+\begin{proof}[Proof of Theorem~\ref{main} from Theorem~\ref{weighted}]
+In \eqref{case} take $Q=0$, $b=1.005$, $\ell=\sqrt{1-b^2/4}$.
+The unit vectors $P_\pm$ cannot be opposite, since then $K$
+would consist only of zero. For $x\in K$ we have
+$2x\cdot P_\pm\ge |x|^2$. Normalising any convex combination
+of $P_\pm$ preserves these inequalities, so the shorter unit
+arc between them lies in $\D_X$. This is the short-arc property
+of intersections of balls \cite[Corollary~3.4]{spindle}.
+Shorten the base symmetrically to $b$. The resulting points
+$\ell n\pm be/2$ give
+\begin{equation}\label{lens}
+ |x|^2\le 2\ell\,x\cdot n-b|x\cdot e|\qquad(x\in K).
+\end{equation}
+For $x\ne0$ we have $x\cdot n>0$ and $2\ell<\sqrt3$, so
+$|x-T_i|<1$. Thus $T_1,T_2$ are compatible. Their mutual
+distance is one, hence neither belongs to $K$.
+
+Set $\lambda=b-1$ and $H=\sqrt3\,\ell+b/2-1$. Then $0<H\le1$
+by Cauchy--Schwarz and $\ell>\sqrt{3}/3$. For $x\in\A$, put
+$u=x\cdot n$, $v=|x\cdot e|$.
+We have $u\ge1/(2\ell)$ and
+\[
+ \frac{v}{\sqrt3\,u-1}\le
+ \min\left\{\frac{2\ell u-1}{b(\sqrt3\,u-1)},
+             \frac{\sqrt{1-u^2}}{\sqrt3\,u-1}\right\}.
+\]
+The first function increases and the second decreases.
+They meet at $u=\ell/2+\sqrt3 b/4$, with
+$\sqrt{1-u^2}=\sqrt3\,\ell/2-b/4>0$.
+Substitution into the ratio of the two deficits
+$\sqrt3\,u-1\pm v$ gives $\max a(x)/\min a(x)\le H/\lambda$.
+For $y\in\C$, expansion of \eqref{lens} gives
+\[
+ H\min a(y)-(b-H)\max a(y)
+ \ \ge\ (\sqrt3-2\ell)(\sqrt3\,|y|^2-2y\cdot n)\ge0 .
+\]
+Thus $\min a(y)\ge\lambda\max a(y)$, and we may take
+$v_1=(1,\lambda)$ and $v_2=(\lambda,1)$.
+On $\A$ the unweighted ratio $s=a_1/a_2$ lies in
+$[\lambda,1/\lambda]$. The map $s\mapsto(s+\lambda)/(1+\lambda s)$
+is increasing and commutes with reciprocation. Hence
+\begin{equation}\label{base}
+ \rho(x)/\rho(x')\le
+ \left(\frac{\lambda+\lambda^{-1}}2\right)^2
+ =10000.50000625<101^2 .
+\end{equation}
+This proves the reduction.
+\end{proof}
+
+
+\section{What the enclosing ball gives}\label{ball}
+
+For the proof of Theorem~\ref{weighted} suppose there is no
+strict partition. A unit edge joins two points of $K$ at
+distance one. Five compact sets covering $K$ and containing no
+unit edge within any one set would suffice. Each nonempty set
+attains its diameter. Intersect with $X$, remove overlaps in order
+and discard empty parts. In particular $Y=K\cup\{T_1,T_2\}$,
+which has diameter one, has no strict partition either.
+By \cite[Corollary~2]{radius}, sets of diameter one and squared
+circumradius at least $.3615$ admit strict partitions.
+We use the weaker bound $.3618$. There is a closed ball about
+$o+m$ containing $Y$, of squared radius $1/3+E$, with
+\[
+ 0\le |m|^2\le E,\qquad 3E<.0854 .
+\]
+The first bound follows by averaging the squared distances of
+the three vertices to the centre.
+
+\paragraph{Coordinates.}
+In the order $T_1,T_2,Q$ write $t_i$ for the three vertex
+vectors relative to $o$. Put
+\[
+ \delta_x=|x-o|^2-1/3,\qquad
+ \ba(x)=(a_1(x),a_2(x),1-|x|^2).
+\]
+The vectors $t_i$ sum to zero and have squared norm $1/3$
+and mutual inner products $-1/6$. Expansion as in
+\cite[\S2]{pack} gives
+\begin{align}
+ \sum_i\ba_i(x)&=1-3\delta_x,\qquad
+ x-o=w_x+\sum_i\ba_i(x)t_i,\label{centroid}\\
+ 1-|x-y|^2&=\ba(x)\cdot\ba(y)-3\delta_x\delta_y+2w_x\cdot w_y.
+ \label{edge}
+\end{align}
+
+Call a point of $K\setminus\{Q\}$ ordinary. Its three entries in
+$\ba$ belong to $[0,1)$. For $\delta_x\ge0$ we have
+$\delta_x\le1/3$, and \eqref{edge} with $y=x$ gives
+$r_x^2\ge3\delta_x(1-\delta_x)$ by
+$|\ba(x)|^2\le(1-3\delta_x)^2$. At $\delta_x=0$ the latter
+inequality is strict for ordinary points, so $r_x>0$ there too.
+
+If $\delta_x,\delta_y\le0$ at two ordinary points, sort their
+triples in opposite orders, say $a\ge b\ge c$ and $d\le e\le f$.
+By rearrangement their inner product is at least
+\[
+ ad+be+cf\ge(b+c)(d+e)-cd\ge\tfrac34(b+c)(d+e)>3\delta_x\delta_y,
+\]
+since $b+c>-3\delta_x$ and $d+e>-3\delta_y$.
+For strictly opposite signs the term $-3\delta_x\delta_y$
+is already positive. Hence on an ordinary unit edge a negative
+$\delta$ forces $w_x\cdot w_y<0$. Both projections on any
+ordinary unit edge are nonzero, and an acute angle between
+them requires both excesses $\delta$ to be positive.
+
+For $r_x>0$ define
+\[
+ P_x=\frac{\ba(x)}{\sqrt2\,r_x},\qquad
+ p_x=\frac{a(x)}{\sqrt2\,r_x},\qquad
+ c_x=\frac{\sqrt3\,\delta_x}{\sqrt2\,r_x},\qquad
+ c_x^+=\max(c_x,0).
+\]
+By \eqref{edge}, with equality on unit edges,
+\begin{equation}\label{comp}
+ P_x\cdot P_y\ge c_x c_y-u_x\cdot u_y .
+\end{equation}
+Subtract \eqref{edge} with $y=x$ from
+$1=(\sum_i\ba_i(x)+3\delta_x)^2$ and divide by $2r_x^2$ to get
+\begin{equation}\label{self}
+ 1=4c_x^2+2\sqrt3\,c_x\sum_i P_{x,i}
+       +2\sum_{i<j}P_{x,i}P_{x,j}.
+\end{equation}
+In particular $c_x^+\le1/2$.
+
+
+\paragraph{A common centre.}
+Write $\eta_i=E-|m|^2+2m\cdot t_i\ge0$ and put
+\[
+ \Lambda=\sum_i\eta_i=3(E-|m|^2),\qquad
+ v=\sqrt6\,\operatorname{proj}_W m,\qquad
+ |v|^2\le2(.0854-\Lambda).
+\]
+For $c_x>0$, substitute \eqref{centroid} into
+$\delta_x\le E-|m|^2+2m\cdot(x-o)$. This gives
+\begin{equation}\label{common}
+ (1-\Lambda)c_x\le\sqrt3\,\eta\cdot P_x+v\cdot u_x,\qquad
+ (1+\Lambda)c_x^2\le\Lambda/2+c_x v\cdot u_x .
+\end{equation}
+For the second inequality multiply the first by $c_x$ and
+use $\sqrt3\,c_x\sum_iP_{x,i}\le(1-4c_x^2)/2$ from \eqref{self}.
+
+On an ordinary unit edge with both $c_x,c_y>0$ put
+$S=c_x^2+c_y^2\le1/2$. Adding the second inequalities and using
+$u_x\cdot u_y\le c_x c_y$ gives
+\[
+ S\le 3E-3|m|^2+\sqrt6\,|m|\sqrt{S+S^2/2}
+ \le 3E+(S+S^2/2)/2.
+\]
+Indeed $2c_x^2 c_y^2\le S^2/2$. Hence
+$2S-S^2\le12E<.3416<2\cdot.19-.19^2$ and $S<.19$.
+Combining the sign cases gives on every ordinary unit edge
+\begin{equation}\label{tight}
+ u_x\cdot u_y\le c_x^+c_y^+<.095<\sin5.5^\circ<.096 .
+\end{equation}
+The last bounds follow from $3.14159<\pi<3.14160$ and
+$z-z^3/6\le\sin z\le z$ for $z=11\pi/360$.
+Thus the angle is uniformly larger than $84.5^\circ$.
+
+
+\section{A walk for every direction}\label{walk}
+
+Fix a direction $\theta$ on the unit circle in $W$, called a
+cut. For $F\subset K$ let $N(F)$ be the set of points of $K$
+joined to some point of $F$ by a unit edge. This maps compact
+sets to compact sets. For $0<\eps<1/2$ put
+\[
+ F=\{x\in K:|x|\le\eps\},\qquad
+ G=\{x\in K:|x|\ge\eps\},\qquad M=N(F)\cap G .
+\]
+On $G$ let $S_i$ be the inverse image under projection of the
+closed sector $[\theta+72^\circ i,\theta+72^\circ(i+1)]$,
+including the origin. Thus $S_{i+5}=S_i$. Each $S_i$ is
+compact and contains no unit edge by \eqref{tight}.
+
+\paragraph{Changing colours.}
+Put $U_0=S_0\cap M$, $U_{i+1}=S_{i+1}\cap N(U_i)$.
+Reaching $U_i$ requires a walk through $S_0,\ldots,S_i$.
+For a walk of positive length all projections are nonzero.
+Lift angles to the indicated intervals. Each increment is in
+$[0,144^\circ]$ and exceeds $84.5^\circ$.
+Thus $U_6=\varnothing$, since $6\cdot84.5>7\cdot72$.
+
+We claim $U_4\cap M\ne\varnothing$. Otherwise put
+$V_6=\varnothing$ and choose relatively open $V_i\subset S_i$
+containing $U_i$ for $i=5,\ldots,0$, in that order, such that
+\[
+ N(\overline V_i)\cap S_{i+1}\subset V_{i+1},\qquad
+ \overline V_4\cap M=\varnothing .
+\]
+Indeed $S_i\cap N(S_{i+1}\setminus V_{i+1})$ is compact and
+disjoint from $U_i$. Choose the closure to avoid this set,
+and also $M$ at step four.
+
+Let $O_j$ be the union of $V_i$ for $0\le i\le5$ with
+$i\equiv j\pmod5$. Give colour $j$ to
+$(S_j\setminus O_j)\cup\overline O_{j-1}$ with subscripts
+modulo five. Also give colour zero to $F$. These compact sets
+cover $K$. The points moved forward from the preceding sector
+have all their neighbours in the current sector removed from
+that colour, by the choice of the $V_i$, including $V_6$.
+The two pieces of colour zero in $G$ avoid $M$ by the choices
+of $V_0,V_4$, and $\diam F<1$. No colour contains a unit edge,
+a contradiction.
+
+We therefore have an ordinary unit-edge walk $x_0,\ldots,x_4$
+with $x_i\in S_i$, $x_0,x_4\in M$. Its lifted angles $t_i$
+increase by more than $84.5^\circ$ per step and by at most
+$360^\circ$ in total. The remaining arc $[t_4,t_0+360^\circ]$
+contains $\theta+360^\circ$ and has length less than $22^\circ$.
+
+
+\paragraph{Limits at the origin.}
+Take $\eps\downarrow0$ and a subsequence along which all five
+points and angles converge. Keep the same symbols for the limits.
+The ends belong to $N(\{Q\})$. We prove that every ordinary
+limit in the walk has nonzero projection.
+
+Suppose an ordinary limit $y$ has $w_y=0$. Its adjacent limits
+must equal $Q$ by \eqref{tight} and the nonvanishing property
+of ordinary edges. Thus $|y|=1$. Put $s_i=y\cdot T_i$.
+Then $1/2\le s_i<1$ by compatibility and $T_i\notin K$.
+In the basis $T_1,T_2$ the coefficients of $y$ are
+$(4s_1-2s_2)/3$ and $(4s_2-2s_1)/3$, both strictly positive.
+
+Write $y_l\to y$, $z_l\to Q$ for this adjacent pair and pass
+to $z_l/|z_l|\to q$. From $|z_l-T_i|\le1$ and $|z_l-x|\le1$
+for $x\in N(\{Q\})$ we obtain
+$q\cdot T_i\ge0$ and $q\cdot x\ge0$. Yet $|z_l-y_l|=1$ and
+$|y_l|\le1$ give $2z_l\cdot y_l\le |z_l|^2$.
+Thus $q\cdot y\le0$, forcing both $q\cdot T_i=0$. In particular
+\begin{equation}\label{semi}
+ q\in W,\qquad |q|=1,\qquad
+ q\cdot w_x\ge0\quad(x\in N(\{Q\})),\qquad u_{z_l}\to q .
+\end{equation}
+
+In fact the directions of $\A$ cannot lie in any closed
+semicircle. Otherwise, for every cut in an open arc more than
+$22^\circ$ away from that semicircle both ends of the limiting
+walk would have zero projection. Consequently $x_1=x_3=Q$,
+both with limiting directions as in \eqref{semi}. On approach
+to $Q$, $c^+\to0$ since for positive $\delta$ we have
+$(c^+)^2\le\delta/(2(1-\delta))$. By \eqref{tight} all four
+limiting increments are at least $90^\circ$, so each equals
+$90^\circ$ and $t_0=\theta$. The two directions in \eqref{semi}
+at positions one and three are opposite, perpendicular to the
+cut. Thus all $w_x$ for $x\in N(\{Q\})$ are parallel to the
+cut. Varying the cut shows that all are zero. In particular
+$x_0,x_2,x_4$ are ordinary points of zero projection and
+strictly negative excess. Eventually every edge in the sequence
+has a negative-excess end and therefore an obtuse increment.
+Their sum would exceed $360^\circ$.
+
+This rules out \eqref{semi} and proves the assertion about
+ordinary limits. A position converging to $Q$ may still have
+a limiting direction which describes only the sequence.
+
+
+\newpage
+\section{Using the shorter half of the walk}\label{half}
+
+For each cut choose the half with smaller total angle in each
+approximating walk. Start from $x_0$ for the first half or
+from $x_4$ for the reversed second half. Pass to a subsequence
+with fixed choice of side. Write the three points as $A,C,B$
+and their two angular increments in the chosen sense as
+$\alpha,\beta$. The opposite sense will be the \emph{outgoing}
+direction at this cut. Let $\tau$ be the angle from $u_A$ to
+the cut in the outgoing direction. Writing
+$\Delta=\pi-\alpha-\beta$, we have
+\[
+ 84.5^\circ<\alpha,\beta<95.5^\circ,\qquad
+ 0\le\tau\le2\Delta<22^\circ .
+\]
+Indeed the remaining arc has length at most $2\Delta$.
+Call the limit of $A$ the mark of this cut. It belongs to $\A$.
+
+We first calculate on the sequence. Write
+\[
+ b=c_A,\quad g=c_B,\quad h=c_C,\quad z=b+g,\quad
+ d=b^++g^+,\quad j=\max(-b,0).
+\]
+At least one increment is at most $90^\circ$, hence $h\ge0$.
+The point $C$ cannot tend to $Q$. Otherwise a limit $q$ of
+$C/|C|$ has $q\cdot n\le0$ by $\sqrt3|C|^2\ge2C\cdot n$,
+and $q\cdot T_i\ge0$ by compatibility. This forces $q\in W$,
+and the argument for \eqref{semi} again gives a semicircle.
+Thus the limit of $C$ is ordinary with nonzero projection
+and belongs to $\C$.
+
+On the sequence, \eqref{comp} and the two unit edges give
+\begin{equation}\label{pair}
+ (P_A+P_B)\cdot P_C+\cos\alpha+\cos\beta=zh,\qquad
+ \cos\alpha+\cos\beta\ge .99\Delta .
+\end{equation}
+For the bound use $2\sin(\Delta/2)\cos((\alpha-\beta)/2)$.
+Both half angles have absolute value below $.096$, so the
+cubic sine and quadratic cosine lower bounds suffice.
+
+If $h=0$ infinitely often, the limits on that subsequence have
+$p_A\cdot p_C=0$. The cone condition on $C$ and positivity at
+$A$ force $p_C=0$, contradicting \eqref{self} with $h=0$.
+We may therefore take $h>0$ and $z\ge0$. By the adjacent-pair
+bound $S<.19$ of Section~\ref{ball}, each positive one of
+$b,g$ is less than $.436$, and hence $|b|,|g|\le.436$.
+In particular this bound holds at every mark.
+
+The limit of $p_C$ is nonzero. Indeed, using limit notation,
+let $X'$ be a mark for the cut $-u_C$. Its direction is within
+$22^\circ$ of that cut, and the last coordinate of $P_{X'}$
+vanishes. By \eqref{comp},
+\[
+ p_{X'}\cdot p_C\ge c_{X'}h-u_{X'}\cdot u_C
+ \ge -.436/2+\cos22^\circ>0.
+\]
+Thus $p_A\cdot p_C>0$ in the limit, and \eqref{pair} gives
+$z>0$ eventually. We henceforth work on this tail, where also
+$h<.436$ by pairing it with a positive one of $b,g$.
+
+
+\begin{lemma}\label{joint}
+On the chosen tail of every sequence,
+\[
+ d^2+1.2h^2\le .218,\qquad dh\le k,\qquad k=.0991 .
+\]
+\end{lemma}
+\begin{proof}
+Write $a=b^+$, $a'=g^+$ and $R=a^2+(a')^2$.
+First we bound $d=a+a'$. Put $p=v/(1+\Lambda)$.
+Solving the second inequality of \eqref{common} gives
+\[
+ 2c_x^+\le p\cdot u_x+
+ \sqrt{2\Lambda/(1+\Lambda)+(p\cdot u_x)^2}.
+\]
+This holds also when $c_x\le0$. Since $\alpha+\beta>169^\circ$,
+the half-sum of $u_A,u_B$ has norm below $.096$ and their
+half-difference has norm at most one. Average the two radicals
+using the root mean square to obtain
+\[
+ d\le .096|p|+
+ \sqrt{2\Lambda/(1+\Lambda)+(1+.096^2)|p|^2}<.47
+\]
+by $|p|^2\le2(.0854-\Lambda)$.
+
+Put $F=R+h^2$, $L=1-2R>.558$. For each coordinate $i$ write
+\[
+ U_i=\sqrt3(aP_{A,i}+a'P_{B,i}),\qquad V_i=\sqrt3 h P_{C,i}.
+\]
+By \eqref{self}, $U_i\le L$ and $V_i\le1/2<L$.
+By \eqref{pair},
+\[
+ U_i V_i\le3h^2\max(a,a')z\le3\sqrt2\,h^2R .
+\]
+Expanding $(L-U_i)(L-V_i)\ge0$ bounds $U_i+V_i$ by
+$L+3\sqrt2\,h^2R/L$. Now multiply the first inequality of
+\eqref{common} at $A,B,C$ by $a,a',h$, omitting zero terms,
+and add. With $J=|a u_A+a'u_B+h u_C|$ this gives
+\[
+ F\le\Lambda(F+L+3\sqrt2\,h^2 R/L)+\sqrt{2(.0854-\Lambda)}\,J .
+\]
+Since $h^2+\max(a,a')^2<.19$, we have
+$F+L\le1.19-1.5R$ and $3\sqrt2\cdot.19/.558<1.5$.
+Bound the parenthesis by $1.2$ and complete the square to get
+$2.4F\le .245952+J^2$.
+As $u_A\cdot u_B<-.98$, \eqref{tight} gives
+\[
+ J^2\le F-1.96aa'+2Rh^2,\qquad
+ (1.4-2R)h^2+.42R+.98d^2\le .245952 .
+\]
+For fixed $d,h$ the last left side increases with $R$.
+Putting $R=d^2/2$ there yields
+\begin{equation}\label{quadratic}
+ (1.4-d^2)h^2+1.19d^2\le .245952 .
+\end{equation}
+The first claim now follows at $y=d^2$ from
+\[
+ (1.4-y)(.218-y)-1.2(.245952-1.19y)
+ =y^2-.19y+.0100576>0.
+\]
+Also $2\sqrt{1.666}\,dh-(dh)^2\le .245952$ by
+\eqref{quadratic}. The left side increases for $0\le dh\le.47/2$
+and exceeds $.245952$ at $.0991$, as is seen by squaring.
+\end{proof}
+
+
+\section{Comparing marks}\label{growth}
+
+From now on use the limits along each chosen sequence.
+The quantities at $A$ and $C$ are those of the actual points.
+For $B$ we need only a subsequential limit of the bounded
+number $g$. We allow $B$ to tend to $Q$. With $s=\pi/2-\alpha$,
+\eqref{pair} and the edge $AC$ give
+\begin{equation}\label{last}
+ p_A\cdot p_C\le zh-.495\tau,\qquad
+ p_A\cdot p_C\le bh-\sin s,\qquad |s|\le5.5^\circ .
+\end{equation}
+For the mark $X'$ of any other cut the third coordinate of
+$P_{X'}$ vanishes, so \eqref{comp} gives
+\begin{equation}\label{compare}
+ p_{X'}\cdot p_C\ge c_{X'}h-u_{X'}\cdot u_C .
+\end{equation}
+
+Put
+\[
+ N_A=1-2.1j-4.8\tau,\qquad
+ F_i(A)=\frac{v_i\cdot p_A}{N_A}\quad(i=1,2).
+\]
+A mark includes its cut and the chosen half-walk. Even marks
+at the same point may have different offsets $\tau$.
+Since $d\le\sqrt{.218}<1/2.1$, Lemma~\ref{joint} gives
+$zh\le(d-j)h\le k(1-2.1j)$. Consequently
+\begin{align}
+ .495\tau&\le k(1-2.1j),\qquad
+ N_A\ge (1-4.8k/.495)(1-2.1j)>.003,\notag\\
+ p_A\cdot p_C&\le k N_A . \label{normal}
+\end{align}
+Here $j\le.436$ and $4.8k<.495$. In particular $F_i(A)>0$.
+We also have $\tau\le k/.495<12^\circ$.
+As $\tau\le 2\Delta\le 2s+11^\circ$, averaging the two
+bounds gives
+\begin{equation}\label{offset}
+ \tau-s<11.5^\circ<15^\circ .
+\end{equation}
+
+\begin{lemma}\label{advance}
+Take another cut with direction $v'$ and mark $X'$.
+In either of the following cases, for at least one $i$ we have
+\[
+ F_i(X')\ge (L/k)F_i(A).
+\]
+\begin{enumerate}[label=\textup{(\roman*)},nosep]
+\item $L=-v'\cdot u_C\ge .213$.
+\item The new cut is $\delta$ ahead of the first cut in its
+outgoing direction, $18^\circ\le\delta\le144^\circ$, and
+$L=\min(\sin\delta,\sin(\delta+15^\circ))$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+For any $D'\ge.213$ with $-v'\cdot u_C\ge D'$,
+\eqref{compare} gives
+\[
+ p_{X'}\cdot p_C\ge D'-\tau_{X'}-.436 j_{X'}\ge D'N_{X'},
+\]
+since $4.8\cdot.213>1$ and $2.1\cdot.213>.436$.
+Together with \eqref{normal} this suffices in (i).
+
+For (ii), measure angles in the outgoing direction from $u_A$.
+Then $-u_C$ has angle $\pi/2+s$ and $v'$ has angle
+$\delta+\tau$. Put $\eps=\max(s-\tau,0)$. Thus
+\[
+ -v'\cdot u_C=\sin(\delta+\tau-s)\ge L-\eps .
+\]
+Use \eqref{offset} and the endpoint minimum of sine when
+$\tau\ge s$, and its Lipschitz constant one otherwise.
+We have $L\ge\sin18^\circ=(\sqrt5-1)/4>.309$ and $\eps<.096$,
+so we may take $D'=L-\eps$.
+
+For $\eps>0$, \eqref{last} implies $b>0$, so $N_A=1-4.8\tau$.
+As $bh\le k$ and
+$\sin s\ge.99(\tau+\eps)\ge 4.8k\tau+k\eps/L$, we obtain
+\[
+ p_A\cdot p_C\le k-\sin s\le kN_A(1-\eps/L).
+\]
+For $\eps=0$ use \eqref{normal} directly.
+In both (i) and (ii) it follows that
+\[
+ \frac{p_{X'}\cdot p_C}{N_{X'}}\ge
+ \frac{L}{k}\frac{p_A\cdot p_C}{N_A}.
+\]
+Since $p_C$ is a nonzero nonnegative combination of $v_1,v_2$,
+the claimed growth must hold for at least one coordinate.
+\end{proof}
+
+
+\section{Twenty directions}\label{verify}
+
+Choose twenty cuts equally spaced at $18^\circ$ intervals,
+labelled by residues modulo twenty. At each cut fix one mark.
+Its outgoing direction is a sign $\sigma_i\in\{-1,1\}$.
+For $m=1,\ldots,8$ take $\delta=18^\circ m$ and let $L_m$
+be the value in Lemma~\ref{advance}(ii).
+Put $q=1001/1000$ and
+\[
+ H_0=4618,\qquad
+ (g_1,\ldots,g_8)=(1137,1781,2100,2262,2278,2136,1849,1286).
+\]
+Then $q^{H_0}\ge101$ and $kq^{g_m}\le L_m$.
+The function \texttt{constants} in \texttt{verify.py} checks
+these inequalities with rational arithmetic. Indeed
+$L_m=\sin(t^\circ)$ for $t=\min(18m,165-18m)$.
+With $z=3.14159t/180<t^\circ\le\pi/2$ the alternating series gives
+\[
+ L_m\ge\sum_{j=0}^5(-1)^j\frac{z^{2j+1}}{(2j+1)!}.
+\]
+
+Take logarithms of $F_1,F_2$ to base $q$. Their difference has
+range of length at most $2H_0$ by \eqref{spread}, since
+$F_1/F_2=\rho$. Subtract the midpoint of this range from the
+first column. Then subtract the global maximum from both
+columns, obtaining real pairs $(x_i,y_i)$ with
+\[
+ x_i,y_i\le0,\qquad |x_i-y_i|\le H_0,\qquad
+ \max_i\max(x_i,y_i)=0.
+\]
+For each $i$ and $m=1,\ldots,8$, Lemma~\ref{advance} requires
+\begin{equation}\label{or}
+ x_j\ge x_i+g_m\qquad\text{or}\qquad y_j\ge y_i+g_m,
+ \qquad j=i+\sigma_i m\pmod{20}.
+\end{equation}
+By rotation, interchanging columns and reflecting the circle
+with all directions reversed, take $x_0=0$, $\sigma_0=1$.
+For $G=\max_m g_m$ we must have
+\begin{equation}\label{min}
+ \min(x_i,y_i)\le -G
+\end{equation}
+at every cut, by following the step with increment $G$.
+
+\paragraph{Exhaustion by lower bounds.}
+The function \texttt{exclude} stores lower bounds on the real
+coordinates, initially just $(0,-H_0)$ at cut zero. Each pair
+is either unknown or has two integer bounds differing by at most
+$H_0$. Directions other than $\sigma_0$ are initially unknown.
+The following describes the full exclusion procedure.
+
+From a bounded source pair, add $g_m$ to the two lower bounds
+to get $p,r$. At the target we need $x_j\ge p$ or $y_j\ge r$.
+If either lower bound is already attained or exceeded by the
+stored bound, skip this check for now. The first alternative is
+impossible if $p>0$, or if $p>-G$ and the stored lower bound
+on $y_j$ is greater than $-G$, by \eqref{min}. Test the second
+alternative symmetrically.
+
+If both fail, reject the direction. When it was fixed this ends
+the branch. Otherwise fix the opposite direction. Until a direction
+is fixed no bound special to it is imposed. For a fixed direction
+raise the target bounds by taking coordinatewise maxima with
+\[
+ \begin{cases}
+ (p,p-H_0)&\text{if only the first alternative remains},\\
+ (r-H_0,r)&\text{if only the second remains},\\
+ (r-H_0,p-H_0)&\text{if both remain}.
+ \end{cases}
+\]
+The third pair is valid under either alternative because
+$|p-r|\le H_0$. All updates preserve the bound on the difference
+of the two stored entries, including coordinatewise maxima.
+A violation of \eqref{min} rejects the branch.
+
+Repeat until no update occurs. Then split on an undecided
+direction or on a still unresolved disjunction, making separate
+copies with the two possible directions or the two corresponding
+pairs of bounds. Overlap between the alternatives is harmless.
+The priority score affects only the order. There is no cutoff
+or acceptance rule for an unresolved branch. If no split remains
+and no contradiction has been found, an assertion fails.
+
+The included Python program checks the constants and exhausts
+the branches. The count is of rejected leaves, not assignments.
+\begin{verbatim}
+python -B verify.py
+PASS: 13305 excluded leaves
+\end{verbatim}
+Only the increments and propagated bounds are integers. No
+rounding of a real coordinate is used. This contradiction completes
+the proof of Theorem~\ref{weighted} and hence of Theorem~\ref{main}.
+
+
+\section{An alternative at \texorpdfstring{$1.011$}{1.011}}\label{analytic}
+
+The last exhaustion can be avoided if $101^2$ is replaced by
+$2070$ in \eqref{spread}. This gives a second proof for base
+lengths at least $1.011$ since the same calculation as
+\eqref{base} with $b=1.011$ gives
+$(.011+1/.011)^2/4<2070$. The large-radius input of
+Section~\ref{ball} is still used.
+
+Choose one mark at every cut. The $F_i$ are bounded above.
+Indeed $N_A>.003$, and if $r_A$ tended to zero along marks,
+a convergent subsequence would have limit $y$ with $|y|=1$,
+$w_y=0$ and $\delta_y=0$ by $|c_A|\le.436$. Then
+$y\cdot n=\sqrt3/2$, so $y=T_1$ or $T_2$, impossible.
+Put $f_i=F_i/\sup F_i$. The growth conclusions persist, and
+$0<f_i\le1$. At every mark,
+\begin{equation}\label{minimum}
+ \min(f_1,f_2)\le k
+\end{equation}
+by Lemma~\ref{advance}(i) at the cut $-u_C$.
+The numbers $R_1=\sup f_1/f_2$ and $R_2=\sup f_2/f_1$
+satisfy $R_1 R_2\le2070$. Relabel so $R_1\le\sqrt{2070}$.
+
+Choose $A$ with $f_1(A)>.9999$. Let $0<\varphi<45^\circ$
+satisfy $\tan(2\varphi)=2$, so $\varphi>30^\circ$ and
+$\cos(2\varphi)=\sin\varphi\cos\varphi=1/\sqrt5$.
+Starting at the cut $-u_C$ associated to $A$, take the mark
+$X_0$ there and, in the outgoing direction of $X_0$, the marks
+$X_1,X_2$ at offsets $\varphi,2\varphi$. In the three applications
+of Lemma~\ref{advance}(i) from $A$, the first coordinate cannot
+grow as required since $.9999\cos(2\varphi)>k$. Thus
+\[
+ f_2(X_j)\ge \frac{\cos(j\varphi)}k f_2(A)>k
+ \qquad (j=0,1,2).
+\]
+Here $f_2(A)>.9999/R_1$ and $.9999^2>2070\cdot5k^4$.
+
+Apply Lemma~\ref{advance}(ii) from $X_0$ to $X_1$, then from
+$X_1$ by $\varphi$ in its own outgoing direction. Both require
+growth of the first coordinate, since
+$\sin\varphi\,f_2(X_j)/k>1$ for $j=0,1$ by the same inequalities.
+Thus the second step cannot return to $X_0$, so it reaches $X_2$.
+But then
+\[
+ f_1(X_2)\ge \frac{\sin^2\varphi}{k^2} f_1(X_0)
+ \ge \frac{\sin^2\varphi}{k^3R_2}f_2(A)
+ >\frac{.9999\sin^2\varphi}{2070k^3}>k ,
+\]
+where $\sin^2\varphi=(1-1/\sqrt5)/2>1/5$.
+This contradicts \eqref{minimum}.
+
+
+\section{A convex body at the threshold}\label{example}
+
+The following example distinguishes the hypotheses of the
+packing and enclosing-ball tests in Section~1. In particular,
+changing all three points cannot make either ball test work.
+For this example use a fresh orthonormal pair $e,f$ and let
+$w_1,w_2,w_3$ be unit vectors $120^\circ$ apart in
+$W=\operatorname{span}(e,f)^\perp$. Set
+\begin{align*}
+ s&=.86,\qquad h=\sqrt{1-s^2},\qquad b=.5025,\qquad
+ a=\sqrt{1-b^2},\qquad R=1/(2s)=25/43,\\
+ O&=Re,\qquad A=0,\qquad B,C=ae\pm bf,\qquad u_j=se+hw_j,\\
+ S&=\{A,B,C,u_1,u_2,u_3\},\qquad
+ H=\B(O,.48)\cap\bigcap_{P\in S}\B(P,1),\\
+ K&=\conv(H\cup\{A,u_1,u_2,u_3\}),\qquad X=K.
+\end{align*}
+
+\begin{proposition}\label{exampleprop}
+The convex body $K$ has diameter one and squared circumradius
+$625/1849$. Every separated triple in $\D_K$ contains $A$ and
+two points outside $K$. The largest possible side of such a
+triple is $1.005$, attained only by $\{A,B,C\}$. No separated
+triple in $\D_K$ lies on or outside the sphere of any ball
+containing $K$.
+\end{proposition}
+
+\begin{proof}
+We have $.864577<a<.864578$. The points $A,u_j$ are at distance
+$R$ from $O$, and
+\[
+ |B-O|^2=|C-O|^2=T=1+R^2-2aR<R^2 .
+\]
+Hence $H$ contains $\B(O,1-R)$, giving full dimension and
+$\D_K\subset\B(O,R)$ once $\diam K=1$ is verified.
+For $i\ne j$, $|u_i-u_j|^2=3h^2=.7812$, and
+$|u_j-B|^2=|u_j-C|^2=2-2sa<1$.
+Since $\diam H\le.96$ and $|u_j-A|=1$, convexity gives
+$\diam K=1$ and $S\subset\D_K$. Thus $A,B,C$ give the desired
+three sides $1,1,1.005$.
+The mean of the $u_j$ is $se$ and $0<R<s$, so $O$ is a convex
+combination of $A,u_1,u_2,u_3$. Averaging the squared distances
+of those points to any $y$ with these weights gives
+$R^2+|y-O|^2$. As $K\subset\D_K\subset\B(O,R)$, its circumradius
+is exactly $R$.
+
+\paragraph{Locating all triples.}
+Let $x_1,x_2,x_3$ be any separated triple in $\D_K$.
+Write $r_i=|x_i-O|$ and $d=|\sum_i x_i/3-O|$. Then
+\[
+ \sum_i r_i^2=\tfrac13\sum_{i<j}|x_i-x_j|^2+3d^2\ge1+3d^2.
+\]
+Thus $r_i^2\ge1-2R^2>.56^2$. Put
+$p_i=O-(1-r_i)(x_i-O)/r_i$, so
+$|p_i-x_i|=1$ and $|p_i-O|<.44$.
+Some $P_i\in S$ must satisfy $|p_i-P_i|\ge1$, since otherwise
+we could continue a little past $p_i$ along the ray from $x_i$
+and still be in $H$. This would contradict compatibility.
+From $O=(1-r_i)x_i+r_i p_i$ we get
+\begin{equation}\label{radial}
+ (1-r_i)|x_i-P_i|^2
+ =|P_i-O|^2+r_i(1-r_i)-r_i|p_i-P_i|^2
+ \le |P_i-O|^2-r_i^2 .
+\end{equation}
+Put $\eps=R^2-1/3<.00469$. Applying Cauchy--Schwarz twice gives
+\[
+ \left|\sum_i P_i-3O\right|
+ \le 3d+\sum_i|x_i-P_i|
+ \le 3d+3\sqrt{\frac{\eps-d^2}{1-R}}
+ \le3\sqrt{\eps\left(1+\frac1{1-R}\right)}<.38.
+\]
+There must be exactly one $A$ among the $P_i$, even allowing
+repetitions. Otherwise the $e$ component of the sum is at least
+$3s$ or at most $a$. If either of the other two is a $u_j$,
+the projection of their sum on $W$ has norm at least $h>.5$.
+If they are both $B$ or both $C$, the absolute $f$ component
+is $2b$. Thus the three $P_i$ are $A,B,C$.
+
+Order the original points as $p,q,z$ accordingly.
+Reusing \eqref{radial} with the actual three radii now gives
+\begin{equation}\label{fine}
+ |p|^2+|q-B|^2+|z-C|^2
+ \le\frac{R^2+2T-1}{1-R}
+ =\frac{3R^2+1-4aR}{1-R}<.0082 .
+\end{equation}
+Each error is below $.091$.
+
+
+\paragraph{Fixing the vertex.}
+For every unit $\xi\perp e$, the point $v=.96e+.28\xi$ belongs
+to $H$. Indeed $|v|=1$, $|v-O|^2=(.96-R)^2+.28^2<.48^2$,
+and $v\cdot P\ge.96s-.28h>1/2$ for every nonzero $P\in S$.
+Choose $\xi$ opposite the transverse component of $p$ if nonzero.
+Then $|p-v|\le1$ implies
+\[
+ .96(p\cdot e)\ge.28\sqrt{|p|^2-(p\cdot e)^2},
+ \qquad p\cdot e\ge.28|p|.
+\]
+Since $|q|,|z|\le1$ and $|p-q|,|p-z|\ge1$,
+\[
+ |p|^2\ge p\cdot(q+z)\ge(2a\cdot.28-2\cdot.091)|p|\ge.30|p|.
+\]
+This forces $p=A$. Hence $|q|=|z|=1$. By \eqref{radial},
+$|q-O|^2,|z-O|^2\le T$, giving $q\cdot e,z\cdot e\ge a$.
+Neither can be in $K$. Every point of $K$ of norm one is a
+generator by strict convexity of the unit ball, but $u_j\cdot e<a$
+and points of $H$ have distance at most $.48$ from $O$ whereas
+$r_i>.56$. Finally
+\[
+ |q-z|^2=4-|q+z|^2\le 4-4a^2=(1.005)^2 .
+\]
+Equality requires $q\cdot e=z\cdot e=a$, so \eqref{radial}
+forces $q=B,z=C$.
+
+\paragraph{Excluding every centre.}
+If an enclosing ball about $v$ puts $A,q,z$ on or outside its
+sphere, its radius is $|v|$ since $A\in K$. Thus
+\[
+ \min_j v\cdot u_j\ge 1/2\ge\max(v\cdot q,v\cdot z).
+\]
+Write $v=v_e e+v_f f+v_W$ with $v_W\in W$. Averaging gives
+$v_e>0$. Some $w_j$ has inner product at most $-|v_W|/2$
+with $v_W$. By \eqref{fine}, $q\cdot f>.4$, $z\cdot f<-.4$,
+and both projections on $W$ have norm below $.091$. Hence
+\[
+ \min_j v\cdot u_j\le s v_e-\tfrac h2|v_W|
+ < a v_e+.4|v_f|-.091|v_W|\le\max(v\cdot q,v\cdot z),
+\]
+a contradiction.
+\end{proof}
+
+\paragraph{Scope of the example.}
+There is no separated quadruple, since it would contain a
+triple missing $A$. Neither packing condition holds. Also
+$R^2>.338$ rules out the small-ball test, and the proposition
+rules out the exterior test. All four exclusions persist on
+enlarging $K$ while keeping diameter one, since this only
+shrinks the compatible region and the collection of enclosing
+balls. We are comparing the exact tests, with no assumption
+on the size of tolerances in their stability versions.
+
+The near-plane criteria of Pullagurla \cite[Theorems~1--2]{plane}
+ask for distance at most $.40175$ from an affine two-plane,
+or distance at most $.44$ from the plane of a unit equilateral
+triangle in the closure. The first fails because $K$ contains
+a ball of radius $1-R>.40175$. Even after any enlargement
+preserving diameter one, a unit equilateral triangle in the
+closure would have vertices $A,q,z$ as above. Its plane $L$
+is spanned by the unit vectors $q,z$ with $q\cdot z=1/2$.
+Their Gram matrix has smaller eigenvalue $1/2$. Hence for
+every unit $w\in W$,
+\[
+ |\operatorname{proj}_L w|^2
+ \le2((q\cdot w)^2+(z\cdot w)^2)
+ \le2(|q-B|^2+|z-C|^2)<.0164.
+\]
+Since $\sum_j w_j=0$, the mean squared distance of the $u_j$
+from $L$ is at least $h^2(1-.0164)>.44^2$.
+
+The example itself is easy to partition. The generating set
+has three disjoint compact pieces $H,\{A\},\{u_1,u_2,u_3\}$,
+each of diameter below one. Every endpoint of a unit edge in
+$K$ belongs to the generating set, by strict convexity of the
+unit ball about the other endpoint. Assign points to the
+nearest of the three pieces, including ties in each.
+The resulting compact sets contain no unit edges, so removing
+overlaps gives a strict partition with just three parts.
+
+
+\section*{Research and verification}
+Siyuan Li organised the research and set the goals and acceptance
+criteria. OpenAI Codex with GPT models developed the proofs,
+wrote the paper and verifier, and conducted the internal reviews.
+Section~\ref{ball} adapts an earlier joint estimate for the two
+endpoints of a unit edge \cite[\S5]{inside}. Google Antigravity
+with Gemini 4 Neon contributed to that estimate and proposed
+the construction behind the example in Section~\ref{example},
+using three neighbours in normal directions and an intersection
+of balls. The quantitative argument for all choices of the
+three points was developed in Codex. There has been no independent human verification.
+We make no priority claim.
+
+\begin{thebibliography}{9}
+\raggedright
+\bibitem{spindle}
+K.~Bezdek, Z.~L\'angi, M.~Nasz\'odi and P.~Papez, \emph{Ball-Polyhedra},
+Discrete Comput. Geom. \textbf{38} (2007), 201--230.
+\href{https://doi.org/10.1007/s00454-007-1334-7}{doi:10.1007/s00454-007-1334-7}.
+
+\bibitem{pack}
+S.~Li, \emph{Packing conditions for five-part Borsuk partitions in
+four dimensions} (2026),
+\href{https://github.com/SatoriYoukai/borsuk-packing-conditions/blob/c3df60f26f38a7d228d0d2224f58162d7bd224ee/main.pdf}{revision \texttt{c3df60f2}}.
+
+\bibitem{inside}
+S.~Li, \emph{Counting diameter triangles by spherical angles
+in four dimensions} (2026),
+\href{https://github.com/SatoriYoukai/borsuk-diameter-triangles/blob/93c83ec74c4e79b13e25849e6b2b38184a305ef8/extension.pdf}{revision \texttt{93c83ec7}}.
+
+\bibitem{outside}
+S.~Li, \emph{An exterior three-point criterion for Borsuk
+partitions in four dimensions} (2026),
+\href{https://github.com/SatoriYoukai/borsuk-diameter-triangles/blob/93c83ec74c4e79b13e25849e6b2b38184a305ef8/sphere.pdf}{revision \texttt{93c83ec7}}.
+
+\bibitem{radius}
+S.~Li, \emph{Short edges and perfect matchings in the
+four-dimensional Borsuk problem} (2026),
+\href{https://github.com/SatoriYoukai/borsuk-large-radius/blob/58859031c5bd683d1c4ac300d26ec8a304c83475/corridor.pdf}{revision \texttt{58859031}}.
+
+\bibitem{plane}
+A.~R.~Pullagurla, \emph{Four-dimensional sets of diameter one
+lying close to a plane split into five smaller pieces: partial
+cases of Borsuk's problem (computer-assisted)}, preprint (2026).
+\href{https://doi.org/10.5281/zenodo.25570324}{doi:10.5281/zenodo.25570324}.
+\end{thebibliography}
+\end{document}
